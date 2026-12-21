@@ -23,7 +23,7 @@ Technology from NIT Srinagar, top 10% of the cohort.`;
 /** Small base-path helper so the art also loads when the site is not served from "/". */
 export const art = (name: string) => `${import.meta.env.BASE_URL}art/${name}`;
 
-export const heroLine = "i build backend systems, LLM agents and applied ML.";
+export const heroLine = "software engineer with 3 years in production, now building AI agents and ML systems.";
 
 /**
  * The bio that lights up word by word. Plain strings are split into words.
