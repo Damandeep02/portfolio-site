@@ -1,32 +1,18 @@
-import Nav from "./components/Nav";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Projects from "./components/Projects";
-import Experience from "./components/Experience";
-import Research from "./components/Research";
-import Skills from "./components/Skills";
-import Stats from "./components/Stats";
-import Interests from "./components/Interests";
+import Story from "./components/Story";
+import Details from "./components/Details";
 import Contact from "./components/Contact";
+import Remote from "./components/Remote";
 import "./App.css";
 
-function App() {
+export default function App() {
   return (
     <>
-      <Nav />
       <main>
-        <Hero />
-        <About />
-        <Projects />
-        <Experience />
-        <Research />
-        <Skills />
-        <Stats />
-        <Interests />
+        <Story />
+        <Details />
         <Contact />
       </main>
+      <Remote />
     </>
   );
 }
-
-export default App;

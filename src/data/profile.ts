@@ -20,6 +20,46 @@ Before the M.S., two years as a software engineer at MediBuddy, owning a revenue
 end to end. Before that, research internships at IIT Delhi and IIT Hyderabad. B.Tech in Information
 Technology from NIT Srinagar, top 10% of the cohort.`;
 
+/** Small base-path helper so the art also loads when the site is not served from "/". */
+export const art = (name: string) => `${import.meta.env.BASE_URL}art/${name}`;
+
+export const heroLine = "i build backend systems, LLM agents and applied ML.";
+
+/**
+ * The bio that lights up word by word. Plain strings are split into words.
+ * em = serif italic, code = pill, strong = colour, sticker = an image from public/art.
+ */
+export type BioPart = string | { em: string } | { code: string } | { strong: string } | { sticker: string; alt: string };
+
+export const bio: BioPart[] = [
+  "hi, i'm",
+  { sticker: "wink.webp", alt: "Damandeep's memoji, winking" },
+  "damandeep, a",
+  { em: "software engineer" },
+  "in texas",
+  { sticker: "hat.webp", alt: "cowboy hat" },
+  "who builds",
+  { em: "LLM agents" },
+  { sticker: "robot.webp", alt: "robot" },
+  ". i'm doing my",
+  { code: "m.s. computer science" },
+  { sticker: "cap.webp", alt: "graduation cap" },
+  "at texas a&m, spent two years at",
+  { em: "medibuddy" },
+  { sticker: "pill.webp", alt: "pill" },
+  "owning a service with",
+  { strong: "15k+ orders a day" },
+  { sticker: "parcel.webp", alt: "parcel" },
+  ", and did ML research at iit delhi and iit hyderabad",
+  { sticker: "chip.webp", alt: "computer chip" },
+  ". off the clock it's cricket",
+  { sticker: "cricket.webp", alt: "cricket ball" },
+  ", tennis and",
+  { em: "afrobeats" },
+  { sticker: "phones.webp", alt: "headphones" },
+  ".",
+];
+
 export type ExperienceItem = {
   role: string;
   org: string;
@@ -91,7 +131,7 @@ export const education = [
     school: "Texas A&M University",
     degree: "M.S. in Computer Science",
     period: "Aug 2026 – Dec 2027 (Expected)",
-    detail: "Artificial Intelligence · Natural Language Processing (LLMs) · Analysis of Algorithms",
+    detail: "GPA 4.0 / 4.0 · Artificial Intelligence · Natural Language Processing (LLMs) · Analysis of Algorithms",
   },
   {
     school: "National Institute of Technology, Srinagar",
@@ -112,6 +152,11 @@ export type Project = {
   url?: string;
   status?: string;
   tags: string[];
+  /** One or two lines for the projector slide. */
+  short: string;
+  slide: "sentinel" | "grpo" | "lidar" | "federated" | "scan";
+  /** Name on the pocket remote, 10 letters at most. */
+  remote: string;
 };
 
 export const projects: Project[] = [
@@ -121,6 +166,29 @@ export const projects: Project[] = [
       "A Go gateway that intercepts MCP JSON-RPC traffic (stdio, HTTP/SSE) between AI agent clients and tool servers, enforcing per-agent authorization through rules or OpenFGA. Fail-closed intent validation on high-risk tool calls, plus PII redaction on every request and response.",
     url: "https://github.com/Damandeep02/sentinel-mcp-gateway",
     tags: ["Go", "MCP", "OpenFGA", "Security"],
+    short: "a Go gateway that sits between AI agents and their tools. it authorizes every MCP call, redacts PII, and fails closed on the high-risk ones.",
+    slide: "sentinel",
+    remote: "sentinel",
+  },
+  {
+    name: "GRPO from Scratch",
+    description:
+      "Reinforcement learning on Qwen2.5-1.5B with the full GRPO loop written in PyTorch: group sampling, rule-based rewards, group-relative advantages and a KL-regularized loss, trained with LoRA on one A100. 400 steps raised GSM8K accuracy from 68.2% to 73.6% with no measurable drop on MATH-500 or MMLU. Supervised fine-tuning on the same data lowered it to 51.9%.",
+    url: "https://github.com/Damandeep02/grpo-math",
+    tags: ["Python", "PyTorch", "RL", "LoRA"],
+    short: "the RL loop behind reasoning models, written by hand in PyTorch. 400 steps took a 1.5B model from 68.2% to 73.6% on grade school math, while regular fine-tuning dropped it to 51.9%.",
+    slide: "grpo",
+    remote: "grpo",
+  },
+  {
+    name: "Camera + LiDAR Fusion",
+    description:
+      "3D car detection on KITTI, combining a pretrained LiDAR detector (PointPillars) with a pretrained camera detector (YOLO11s). I wrote the projection, late fusion, evaluation and latency profiling. The pipeline runs at about 22 ms per frame on one A100. Fusion gained up to 0.9 AP on easy cars and lost 0.9 to 1.7 AP on hard, occluded ones, so overall accuracy did not improve; the write-up explains why.",
+    url: "https://github.com/Damandeep02/lidar-fusion",
+    tags: ["Python", "PyTorch", "OpenPCDet", "YOLO"],
+    short: "finding cars in 3D from a camera and a laser scanner, at about 22 ms a frame. fusion helped on easy cars and hurt on hidden ones, and the write-up digs into why.",
+    slide: "lidar",
+    remote: "lidar",
   },
   {
     name: "Federated Fraud Detection",
@@ -128,6 +196,9 @@ export const projects: Project[] = [
       "FedAvg implemented in PyTorch across 12 to 32 simulated clients with partial participation per round. Raw transaction data never leaves a client. Compared imbalanced vs. SMOTE-balanced training on minority-class precision, recall, and F1.",
     url: "https://github.com/Damandeep02/credit-card-fraud-detection-using-federated-learning",
     tags: ["Python", "PyTorch", "FedAvg"],
+    short: "fraud detection trained with FedAvg across 12 to 32 simulated clients. raw transactions never leave a client.",
+    slide: "federated",
+    remote: "fraud",
   },
   {
     name: "Trustworthy Image-Based Assessment",
@@ -135,6 +206,9 @@ export const projects: Project[] = [
       "An LLM agent that grounds its assessments of ultrasound images in verifiable evidence rather than confident guesswork. Co-authored the project proposal for a graduate NLP course.",
     status: "Oct 2026 – Present",
     tags: ["Python", "LLMs", "Multimodal"],
+    short: "an LLM agent for ultrasound images that has to show the evidence behind each assessment.",
+    slide: "scan",
+    remote: "ultrasound",
   },
 ];
 
@@ -180,8 +254,3 @@ export const impact: ImpactRow[] = [
   { label: "Face-recognition latency", value: "−20%", detail: "468-landmark optimization, IIT Hyderabad" },
   { label: "Devfolio Base Hackathon", value: "1 of 16", detail: "winning teams, 4 countries, Oct 2024" },
 ];
-
-export const impactTotal = {
-  value: "89%",
-  caption: "cut in monthly financial leakage, the single largest system Damandeep has rebuilt from the inside out.",
-};

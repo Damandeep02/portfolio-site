@@ -1,36 +1,65 @@
-import Reveal from "./Reveal";
-import { profile } from "../data/profile";
+import { useEffect, useRef } from "react";
+import { art, profile } from "../data/profile";
+import { reducedMotion, span } from "../lib/scroll";
+import { tick } from "../lib/sound";
+import { lightWords, words } from "./Words";
+
+const resume = import.meta.env.VITE_RESUME_URL || `${import.meta.env.BASE_URL}${profile.resumeFile.replace(/^\//, "")}`;
 
 export default function Contact() {
-  return (
-    <section id="contact" className="section section-dark contact" data-theme="dark">
-      <Reveal className="contact-inner">
-        <h2>Let&rsquo;s build something that matters.</h2>
-        <p className="section-note">
-          Open to interesting problems, collaborations, or a good argument about ML systems.
-        </p>
-        <a className="contact-email" href={`mailto:${profile.email}`}>
-          {profile.email}
-        </a>
-        <div className="contact-links">
-          <a href={profile.github} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          <a href={`tel:${profile.phone.replace(/\s+/g, "")}`}>{profile.phone}</a>
-        </div>
-        <a className="btn btn-primary contact-resume" href={profile.resumeFile} target="_blank" rel="noreferrer">
-          Download résumé
-        </a>
-      </Reveal>
+  const track = useRef<HTMLElement>(null);
+  const text = useRef<HTMLParagraphElement>(null);
 
-      <footer className="site-footer">
-        <p>
-          &copy; {new Date().getFullYear()} {profile.name}.
+  useEffect(() => {
+    const els = [...text.current!.querySelectorAll<HTMLElement>(".w")];
+    if (reducedMotion()) {
+      lightWords(els, 1);
+      return;
+    }
+    let last = 0;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = track.current!.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const n = lightWords(els, span(-r.top / vh, -0.45, 0.5));
+      if (n > last && r.top < vh * 0.5) tick();
+      last = n;
+    };
+    const onScroll = () => (raf ||= requestAnimationFrame(update));
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  return (
+    <section ref={track} id="contact" className="contact">
+      <div className="pin">
+        <p ref={text} className="ask">
+          <span className="w slot"><img className="sticker peace" src={art("peace.webp")} alt="" /> </span>
+          {words("want to build something together? email me at", "a")}
+          <a className="w" href={`mailto:${profile.email}`}><code>{profile.email}</code></a>{" "}
+          {words("or say hi on", "b")}
+          <a className="w" href={profile.linkedin} target="_blank" rel="noreferrer"><em>linkedin</em></a>
+          <span className="w">. </span>
+          {words("my code lives on", "c")}
+          <a className="w" href={profile.github} target="_blank" rel="noreferrer"><em>github</em></a>
+          <span className="w">, </span>
+          {words("and here's my", "d")}
+          <a className="w" href={resume} target="_blank" rel="noreferrer"><em>résumé</em></a>
+          <span className="w">.</span>
         </p>
-      </footer>
+        <footer>
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span>{profile.location}</span>
+          <a href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}>{profile.phone}</a>
+        </footer>
+      </div>
     </section>
   );
 }

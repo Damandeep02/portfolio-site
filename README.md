@@ -1,32 +1,16 @@
-# React + TypeScript + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Damandeep Singh's portfolio. A scroll story: memoji with a laptop, a bio that lights up word by word, a projector for the projects, then the details and contact.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+npm install
+npm run dev
+npm run build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Changing things
+
+- All text lives in `src/data/profile.ts`: `heroLine`, `bio`, `projects`, `experience` and the rest.
+- To add a project, add it to `projects`. The projector gets one more slide on its own. Its picture comes from `src/components/Slides.tsx`.
+- Scroll timing is the `T` object in `src/lib/scroll.ts`, measured in screen heights.
+- Artwork is in `public/art`. The head is `head.webp` with `head-geo.png` (depth and eye shape) and `iris.png`.
